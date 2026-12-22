@@ -40,8 +40,6 @@ public class ScreenshotTour implements FabricClientGameTest {
     static final boolean ENABLED = Boolean.getBoolean("redthread.screenshots");
     private static final Logger LOG = LoggerFactory.getLogger("redthread-screenshots");
     private static final String SEED = System.getProperty("redthread.seed", "20261221");
-    private static final Function<Options, KeyMapping> MENU = options -> Arrays.stream(options.keyMappings)
-            .filter(k -> k.getName().equals("key.redthread.menu")).findFirst().orElseThrow();
     private static final double STEP = 0.35;
 
     @Override
@@ -157,7 +155,7 @@ public class ScreenshotTour implements FabricClientGameTest {
                 shot(ctx, "3-entrance");
                 look(ctx, server, Vec3.atBottomCenterOf(cave.get(cave.size() * 3 / 4)).add(0, 1.4, 0),
                         Vec3.atBottomCenterOf(cave.get(cave.size() / 2)), 20);
-                ctx.getInput().pressKey(MENU);
+                ctx.runOnClient(mc -> mc.player.connection.sendCommand("redthread menu"));
                 ctx.waitTicks(10);
                 shot(ctx, "4-menu");
                 ctx.runOnClient(mc -> mc.gui.setScreen(null));
@@ -241,7 +239,7 @@ public class ScreenshotTour implements FabricClientGameTest {
     }
 
     private static void newTrail(ClientGameTestContext ctx, String name) {
-        ctx.getInput().pressKey(MENU);
+        ctx.runOnClient(mc -> mc.player.connection.sendCommand("redthread menu"));
         ctx.waitTicks(5);
         ctx.clickScreenButton("redthread.menu.new");
         ctx.getInput().typeChars(name);

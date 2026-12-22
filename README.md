@@ -11,7 +11,7 @@ A port of [PurelyAndy's Breadcrumbs](https://github.com/PurelyAndy/Breadcrumbs) 
 | ![The trail drawn through solid rock](docs/screenshots/through-walls.png) | ![Trail markers at a cave entrance](docs/screenshots/cave-entrance.png) |
 | Drawn through rock, so you can see where the tunnel goes. Night vision was on for this shot. | Each trail's start gets a waypoint-style marker. Look at one to see its name. |
 | ![The trail menu listing three named trails](docs/screenshots/trail-menu.png) | ![Trail before disconnecting](docs/screenshots/before-reconnect.png) ![The same trail continued after reconnecting](docs/screenshots/after-reconnect.png) |
-| The trail menu (`B`). | Before and after reconnecting to a server: recording picks up where it stopped. |
+| The trail menu (`/redthread menu`). | Before and after reconnecting to a server: recording picks up where it stopped. |
 
 ## Install
 
@@ -24,7 +24,7 @@ Download the jar from [Releases](https://github.com/ThatXliner/red-thread/releas
 
 | Key or command | Effect |
 | --- | --- |
-| `B` | Open the trail menu |
+| `/redthread menu` | Open the trail menu. It has no key by default; you can bind one in Controls |
 | `]` | Start or stop recording |
 | `[` | Show or hide all trails |
 | `/redthread` | Recording state and the selected trail's point count, length, and distance to its start |
@@ -33,7 +33,7 @@ Download the jar from [Releases](https://github.com/ThatXliner/red-thread/releas
 | `/redthread throughwalls on`, `off` | Draw trails through blocks, or hide them behind blocks |
 | `/redthread width <0.5-20>` | Set the line width |
 
-You can rebind the keys under Options, Controls, Red Thread.
+You can change the keys, or give the menu a key, under Options, Controls, Red Thread.
 
 ### Trail menu
 

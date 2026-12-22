@@ -29,8 +29,6 @@ public class RedThreadGameTest implements FabricClientGameTest {
             .filter(k -> k.getName().equals("key.redthread.toggle")).findFirst().orElseThrow();
     private static final Function<Options, KeyMapping> VISIBLE = options -> Arrays.stream(options.keyMappings)
             .filter(k -> k.getName().equals("key.redthread.visible")).findFirst().orElseThrow();
-    private static final Function<Options, KeyMapping> MENU = options -> Arrays.stream(options.keyMappings)
-            .filter(k -> k.getName().equals("key.redthread.menu")).findFirst().orElseThrow();
     private static final Path ROOT = FabricLoader.getInstance().getGameDir().resolve("redthread");
 
     @Override
@@ -72,7 +70,7 @@ public class RedThreadGameTest implements FabricClientGameTest {
             lookBackAlongTrail(ctx, sp.getServer(), start);
             shot(ctx, "2-singleplayer-after-reopen");
 
-            ctx.getInput().pressKey(MENU);
+            ctx.runOnClient(mc -> mc.player.connection.sendCommand("redthread menu"));
             ctx.waitTicks(5);
             ctx.clickScreenButton("redthread.menu.new");
             ctx.getInput().typeChars("Diamond cave");
@@ -85,7 +83,7 @@ public class RedThreadGameTest implements FabricClientGameTest {
             shot(ctx, "2c-two-named-trails");
 
             Path configFile = FabricLoader.getInstance().getConfigDir().resolve("redthread.json");
-            ctx.getInput().pressKey(MENU);
+            ctx.runOnClient(mc -> mc.player.connection.sendCommand("redthread menu"));
             ctx.waitTicks(5);
             ctx.clickScreenButton("redthread.menu.through_walls");
             ctx.clickScreenButton("redthread.menu.width");

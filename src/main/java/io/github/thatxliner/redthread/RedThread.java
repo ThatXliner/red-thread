@@ -45,13 +45,15 @@ public final class RedThread implements ClientModInitializer {
     private static final KeyMapping TOGGLE_VISIBLE = KeyMappingHelper.registerKeyMapping(new KeyMapping(
             "key.redthread.visible", InputConstants.Type.KEYBOARD, InputConstants.KEY_LBRACKET, CATEGORY));
     private static final KeyMapping OPEN_MENU = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-            "key.redthread.menu", InputConstants.Type.KEYBOARD, InputConstants.KEY_B, CATEGORY));
+            "key.redthread.menu", InputConstants.Type.KEYBOARD, InputConstants.UNKNOWN.getValue(), CATEGORY));
 
     private static Config config;
     private Path root;
     private TrailSession session;
     private boolean visible = true;
     private int ticksInWorld;
+    /** Set by the key or /redthread menu; opened from the tick, once chat has closed. */
+    private boolean openMenu;
 
     /** The live settings, for the optional settings screen. */
     public static Config config() {
@@ -103,6 +105,10 @@ public final class RedThread implements ClientModInitializer {
             mc.player.sendOverlayMessage(Component.translatable(visible ? "redthread.shown" : "redthread.hidden"));
         }
         while (OPEN_MENU.consumeClick()) {
+            openMenu = true;
+        }
+        if (openMenu && mc.gui.screen() == null) {
+            openMenu = false;
             mc.gui.setScreen(new TrailsScreen(session));
         }
 
@@ -137,6 +143,7 @@ public final class RedThread implements ClientModInitializer {
     private LiteralArgumentBuilder<FabricClientCommandSource> command() {
         return literal("redthread")
                 .executes(ctx -> status(ctx.getSource()))
+                .then(literal("menu").executes(ctx -> withSession(ctx.getSource(), () -> openMenu = true)))
                 .then(literal("start").executes(ctx -> withSession(ctx.getSource(), () -> setRecording(true, ctx.getSource().getClient()))))
                 .then(literal("stop").executes(ctx -> withSession(ctx.getSource(), () -> setRecording(false, ctx.getSource().getClient()))))
                 .then(literal("show").executes(ctx -> { visible = true; return 1; }))
