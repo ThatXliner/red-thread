@@ -194,32 +194,34 @@ final class TrailsScreen extends Screen {
 
             @Override
             public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
-                int x = getContentX() + 2;
+                int x = getContentX() + 3;
                 int y = getContentY() + 2;
-                int color = Config.argb(entry.color, 0xFF00E5FF);
-                graphics.fill(x, y, x + 10, y + 18, entry.visible ? color : (color & 0x00FFFFFF) | 0x50000000);
-                int textX = x + 16;
+                int right = getContentRight() - 3;
+                boolean recordingThis = session.recording() && session.active() == entry;
+                Badge.draw(graphics, font, x, y + 3, Config.argb(entry.color, 0xFF00E5FF), Badge.initials(entry.name),
+                        recordingThis, !entry.visible);
+                int textX = x + Badge.SIZE + 7;
                 graphics.text(font, entry.name, textX, y, entry.visible ? 0xFFFFFFFF : GRAY);
 
+                double[] start = entry.trail.first();
+                if (start != null && minecraft.player != null) {
+                    String away = Math.round(minecraft.player.position().distanceTo(new Vec3(start[0], start[1], start[2]))) + "m";
+                    graphics.text(font, away, right - font.width(away), y, entry.visible ? 0xFFFFFFFF : GRAY);
+                }
+
+                graphics.text(font, Component.translatable("redthread.menu.details",
+                        Math.round(entry.trail.length()), entry.trail.totalPoints()), textX, y + 11, GRAY);
                 Component tag = null;
-                if (session.active() == entry) {
-                    tag = session.recording()
-                            ? Component.translatable("redthread.menu.tag_recording").withColor(RED)
-                            : Component.translatable("redthread.menu.tag_selected").withColor(GRAY);
+                if (recordingThis) {
+                    tag = Component.translatable("redthread.menu.tag_recording").withColor(RED);
+                } else if (session.active() == entry) {
+                    tag = Component.translatable("redthread.menu.tag_selected").withColor(GRAY);
                 } else if (!entry.visible) {
                     tag = Component.translatable("redthread.menu.tag_hidden").withColor(GRAY);
                 }
                 if (tag != null) {
-                    graphics.text(font, tag, getContentRight() - 2 - font.width(tag), y, -1);
+                    graphics.text(font, tag, right - font.width(tag), y + 11, -1);
                 }
-
-                double[] start = entry.trail.first();
-                String away = "-";
-                if (start != null && minecraft.player != null) {
-                    away = String.valueOf(Math.round(minecraft.player.position().distanceTo(new Vec3(start[0], start[1], start[2]))));
-                }
-                graphics.text(font, Component.translatable("redthread.menu.details",
-                        entry.trail.totalPoints(), Math.round(entry.trail.length()), away), textX, y + 10, GRAY);
             }
 
             @Override

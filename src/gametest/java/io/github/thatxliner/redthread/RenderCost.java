@@ -19,7 +19,7 @@ public final class RenderCost {
             SimpleGizmoCollector collector = new SimpleGizmoCollector();
             try (var ignored = Gizmos.withCollector(collector)) {
                 long t0 = System.nanoTime();
-                TrailRenderer.render(trail, "Trail 1", 0xFF00E5FF, camera, config);
+                TrailRenderer.render(trail, 0xFF00E5FF, camera, config);
                 times[f] = System.nanoTime() - t0;
             }
             gizmos = collector.drainGizmos().size();

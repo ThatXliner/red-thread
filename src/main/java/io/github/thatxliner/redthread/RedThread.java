@@ -9,6 +9,8 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.KeyMapping;
@@ -70,13 +72,13 @@ public final class RedThread implements ClientModInitializer {
                 Vec3 camera = Minecraft.getInstance().gameRenderer.mainCamera().position();
                 for (TrailSession.Entry entry : session.trails()) {
                     if (entry.visible && !entry.trail.isEmpty()) {
-                        boolean recordingThis = session.recording() && session.active() == entry;
-                        TrailRenderer.render(entry.trail, (recordingThis ? "● " : "") + entry.name,
-                                Config.argb(entry.color, 0xFF00E5FF), camera, config);
+                        TrailRenderer.render(entry.trail, Config.argb(entry.color, 0xFF00E5FF), camera, config);
                     }
                 }
             }
         });
+        HudElementRegistry.attachElementBefore(VanillaHudElements.CROSSHAIR,
+                Identifier.fromNamespaceAndPath("redthread", "waypoints"), new WaypointHud(() -> session, () -> visible));
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, context) -> dispatcher.register(command()));
     }
 

@@ -4,12 +4,12 @@
 
 A port of [PurelyAndy's Breadcrumbs](https://github.com/PurelyAndy/Breadcrumbs) (MIT), named after Ariadne's thread through the Labyrinth. It's a client-side trail recorder for cave trips for Fabric, and it works on any server because the server needs nothing installed.
 
-![A cyan trail winding through a lit cave, with yellow arrows pointing back toward the entrance and floating trail names](docs/screenshots/cave-trail.png)
+![A cyan trail winding through a lit cave, with yellow arrows pointing back toward the entrance and waypoint-style markers showing each trail's initial and distance](docs/screenshots/cave-trail.png)
 
 | | |
 | --- | --- |
-| ![The trail drawn through solid rock](docs/screenshots/through-walls.png) | ![Start markers and labels at a cave entrance](docs/screenshots/cave-entrance.png) |
-| Drawn through rock, so you can see where the tunnel goes. Night vision was on for this shot. | Each trail's start is marked and labeled, here at the cave mouth. |
+| ![The trail drawn through solid rock](docs/screenshots/through-walls.png) | ![Trail markers at a cave entrance](docs/screenshots/cave-entrance.png) |
+| Drawn through rock, so you can see where the tunnel goes. Night vision was on for this shot. | Each trail's start gets a waypoint-style marker. Look at one to see its name. |
 | ![The trail menu listing three named trails](docs/screenshots/trail-menu.png) | ![Trail before disconnecting](docs/screenshots/before-reconnect.png) ![The same trail continued after reconnecting](docs/screenshots/after-reconnect.png) |
 | The trail menu (`B`). | Before and after reconnecting to a server: recording picks up where it stopped. |
 
@@ -43,7 +43,7 @@ The menu lists every trail in the current world and dimension, the way a minimap
 - **Hide** and **Show** toggle one trail. `[` still hides all of them.
 - **Delete** asks first, then removes the trail and its points.
 
-Each trail's name and distance float over its first point, and the label stays readable from far away.
+Each trail's start gets a waypoint-style marker: a square in the trail's color with its initial, and your distance to it in blocks underneath. Markers stay the same size on screen at any distance. Look toward one to see the trail's name. Trails that start in the same place share one marker group. A red corner dot marks the trail you're recording.
 
 ## Behavior
 
@@ -67,7 +67,7 @@ Each trail's name and distance float over its first point, and the label stays r
 | `renderThroughWalls` | `true` | Draw the trail through blocks |
 | `arrowEvery` | `12` | One arrow every N points |
 | `arrowColor` | yellow | `#RRGGBB` or `#AARRGGBB` |
-| `showLabels` | `true` | Show trail names over their start points |
+| `showLabels` | `true` | Show the start markers |
 | `lineWidth` | `3` | Line width |
 
 ## Comparison with similar mods
@@ -76,7 +76,7 @@ Other mods solve the same problem in different ways, and each is worth a look. T
 
 | Mod | Loader | Minecraft versions | Needs server install? | Trail length limit | How it starts | Direction cue |
 | --- | --- | --- | --- | --- | --- | --- |
-| **Red Thread** (this mod) | Fabric | 26.4.1 | No | None | Key (`]`) or the trail menu | Arrows pointing back to the start, plus a labeled start marker |
+| **Red Thread** (this mod) | Fabric | 26.4.1 | No | None | Key (`]`) or the trail menu | Arrows pointing back to the start, plus waypoint-style start markers |
 | [Breadcrumbs](https://modrinth.com/mod/breadcrumbs) by PurelyAndy | Fabric | 1.20.1 to 1.21.5 | No | None | Key | Arrows along the trail |
 | [Ariadne's Thread](https://modrinth.com/mod/ariadnes-thread) by aaronhowser1 | Forge, NeoForge | 1.19.2 to 1.21.1 | Yes | None by default; optional cap | Right-click a craftable thread item | Color gradient from start to end |
 | [Footsteps Trail](https://modrinth.com/mod/footsteps-trail) | Fabric, Forge, NeoForge | 1.12.2 to 26.4 | No | Up to 500 footprints back or 300 seconds (default 50 or 60 s) | Key (`Z`) | Footprints face the way you walked |

@@ -41,6 +41,11 @@ public class OptionalModsTest implements FabricClientGameTest {
         check(title.equals("Red Thread settings") && type.startsWith("me.shedaniel.clothconfig2"),
                 "Mod Menu's entry opens the Cloth Config settings screen (" + title + ", " + type + ")");
         shot(ctx, "settings-screen");
+        // Hover the first option's name to show its description.
+        ctx.getInput().setCursorPos(ctx.computeOnClient(mc -> mc.getWindow().getScreenWidth() * 0.16),
+                ctx.computeOnClient(mc -> mc.getWindow().getScreenHeight() * 0.33));
+        ctx.waitTicks(20);
+        shot(ctx, "settings-tooltip");
 
         ctx.clickScreenButton("text.cloth-config.save_and_done");
         ctx.waitTicks(5);

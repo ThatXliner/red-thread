@@ -5,6 +5,8 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestDedicatedServerConnection;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestDedicatedServerContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Options;
@@ -113,7 +115,7 @@ public class ScreenshotTour implements FabricClientGameTest {
 
             try (TestDedicatedServerConnection conn = server.connect()) {
                 ctx.waitTicks(200);
-                ctx.getInput().pressKey(options -> options.keyToggleGui);
+                ctx.runOnClient(mc -> hideVanillaHud());
                 server.runCommand("gamemode creative @a");
                 teleport(server, caveWalk.getFirst());
                 ctx.waitTicks(40);
@@ -157,6 +159,19 @@ public class ScreenshotTour implements FabricClientGameTest {
                 shot(ctx, "4-menu");
                 ctx.runOnClient(mc -> mc.gui.setScreen(null));
             }
+        }
+    }
+
+    /** Like F1, but keeps Red Thread's own markers on screen. */
+    private static void hideVanillaHud() {
+        for (net.minecraft.resources.Identifier id : List.of(VanillaHudElements.CHAT, VanillaHudElements.HOTBAR,
+                VanillaHudElements.HEALTH_BAR, VanillaHudElements.FOOD_BAR, VanillaHudElements.ARMOR_BAR,
+                VanillaHudElements.AIR_BAR, VanillaHudElements.MOUNT_HEALTH, VanillaHudElements.INFO_BAR,
+                VanillaHudElements.EXPERIENCE_LEVEL, VanillaHudElements.CROSSHAIR, VanillaHudElements.SPECTATOR_MENU,
+                VanillaHudElements.SPECTATOR_TOOLTIP, VanillaHudElements.HELD_ITEM_TOOLTIP,
+                VanillaHudElements.OVERLAY_MESSAGE, VanillaHudElements.MOB_EFFECTS, VanillaHudElements.SUBTITLES,
+                VanillaHudElements.TITLE_AND_SUBTITLE, VanillaHudElements.BOSS_BAR)) {
+            HudElementRegistry.removeElement(id);
         }
     }
 
