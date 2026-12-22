@@ -83,6 +83,26 @@ public class RedThreadGameTest implements FabricClientGameTest {
             walkCave(ctx, sp.getServer(), start.add(0, 0, 14), 100);
             lookBackAlongTrail(ctx, sp.getServer(), start);
             shot(ctx, "2c-two-named-trails");
+
+            Path configFile = FabricLoader.getInstance().getConfigDir().resolve("redthread.json");
+            ctx.getInput().pressKey(MENU);
+            ctx.waitTicks(5);
+            ctx.clickScreenButton("redthread.menu.through_walls");
+            ctx.clickScreenButton("redthread.menu.width");
+            ctx.clickScreenButton("gui.done");
+            ctx.waitTicks(5);
+            String afterMenu = Files.readString(configFile);
+            check(afterMenu.contains("\"renderThroughWalls\": false") && afterMenu.contains("\"lineWidth\": 4.0"),
+                    "menu buttons turn off drawing through walls and step the line width to 4");
+            shot(ctx, "2d-behind-blocks-width-4");
+            ctx.runOnClient(mc -> mc.player.connection.sendCommand("redthread throughwalls on"));
+            ctx.runOnClient(mc -> mc.player.connection.sendCommand("redthread width 8"));
+            ctx.waitTicks(5);
+            String afterCommands = Files.readString(configFile);
+            check(afterCommands.contains("\"renderThroughWalls\": true") && afterCommands.contains("\"lineWidth\": 8.0"),
+                    "/redthread throughwalls on and /redthread width 8 update the config");
+            shot(ctx, "2e-through-walls-width-8");
+            ctx.runOnClient(mc -> mc.player.connection.sendCommand("redthread width 3"));
         }
         String index = Files.readString(file.resolveSibling("trails.json"));
         check(index.contains("\"Diamond cave\"") && index.contains("\"active\": \"2\""), "menu created and named a second trail: " + index.replace('\n', ' '));

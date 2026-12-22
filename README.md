@@ -30,6 +30,8 @@ Download the jar from [Releases](https://github.com/ThatXliner/red-thread/releas
 | `/redthread` | Recording state and the selected trail's point count, length, and distance to its start |
 | `/redthread start`, `stop`, `show`, `hide` | Same as the keys |
 | `/redthread clear` | Delete the points of the selected trail |
+| `/redthread throughwalls on`, `off` | Draw trails through blocks, or hide them behind blocks |
+| `/redthread width <0.5-20>` | Set the line width |
 
 You can rebind the keys under Options, Controls, Red Thread.
 
@@ -42,6 +44,8 @@ The menu lists every trail in the current world and dimension, the way a minimap
 - **Color** cycles through 8 colors.
 - **Hide** and **Show** toggle one trail. `[` still hides all of them.
 - **Delete** asks first, then removes the trail and its points.
+- **Through walls** switches between drawing trails through blocks and hiding them behind blocks. The start markers stay visible either way.
+- **Line width** cycles through 1, 2, 3, 4, 6 and 8.
 
 Each trail's start gets a waypoint-style marker: a square in the trail's color with its initial, and your distance to it in blocks underneath. Markers stay the same size on screen at any distance. Look toward one to see the trail's name. Trails that start in the same place share one marker group. A red corner dot marks the trail you're recording.
 

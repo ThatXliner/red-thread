@@ -142,6 +142,9 @@ public class ScreenshotTour implements FabricClientGameTest {
                 walk(ctx, server, smooth(surface));
 
                 overviewShot(ctx, server, overview, overviewTarget, "2-through-walls");
+                ctx.runOnClient(mc -> io.github.thatxliner.redthread.RedThread.config().renderThroughWalls = false);
+                overviewShot(ctx, server, overview, overviewTarget, "2x-behind-rock");
+                ctx.runOnClient(mc -> io.github.thatxliner.redthread.RedThread.config().renderThroughWalls = true);
                 for (int pct : new int[]{45, 60, 75, 90}) {
                     // Torches sit beside every 7th cell from the 6th; stay clear of them.
                     int k = cave.size() * pct / 100 / 7 * 7 + 2;

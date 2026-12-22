@@ -1,6 +1,7 @@
 package io.github.thatxliner.redthread;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import com.mojang.brigadier.arguments.FloatArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
@@ -26,6 +27,7 @@ import io.github.thatxliner.redthread.trail.Trail;
 
 import java.nio.file.Path;
 
+import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.argument;
 import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.literal;
 
 public final class RedThread implements ClientModInitializer {
@@ -144,7 +146,25 @@ public final class RedThread implements ClientModInitializer {
                         session.clear(session.active());
                     }
                     ctx.getSource().sendFeedback(Component.translatable("redthread.cleared"));
-                })));
+                })))
+                .then(literal("throughwalls")
+                        .then(literal("on").executes(ctx -> setThroughWalls(ctx.getSource(), true)))
+                        .then(literal("off").executes(ctx -> setThroughWalls(ctx.getSource(), false))))
+                .then(literal("width").then(argument("width",
+                                FloatArgumentType.floatArg(Config.MIN_LINE_WIDTH, Config.MAX_LINE_WIDTH))
+                        .executes(ctx -> {
+                            config.lineWidth = FloatArgumentType.getFloat(ctx, "width");
+                            config.save();
+                            ctx.getSource().sendFeedback(Component.translatable("redthread.width", config.lineWidth));
+                            return 1;
+                        })));
+    }
+
+    private static int setThroughWalls(FabricClientCommandSource source, boolean on) {
+        config.renderThroughWalls = on;
+        config.save();
+        source.sendFeedback(Component.translatable(on ? "redthread.through_walls.on" : "redthread.through_walls.off"));
+        return 1;
     }
 
     private int withSession(FabricClientCommandSource source, Runnable action) {

@@ -2,6 +2,8 @@ package io.github.thatxliner.redthread;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.CycleButton;
+import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.ObjectSelectionList;
 import net.minecraft.client.gui.components.StringWidget;
@@ -14,7 +16,9 @@ import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
 /** Lists the trails of the current world and dimension, like a waypoint manager. */
 final class TrailsScreen extends Screen {
@@ -24,13 +28,14 @@ final class TrailsScreen extends Screen {
     private static final int RED = 0xFFFF5555;
 
     private final TrailSession session;
-    private final HeaderAndFooterLayout layout = new HeaderAndFooterLayout(this, 33, 60);
+    private final HeaderAndFooterLayout layout = new HeaderAndFooterLayout(this, 33, 84);
     private TrailList list;
     private EditBox nameBox;
     private Button colorButton;
     private Button visibleButton;
     private Button recordButton;
     private Button deleteButton;
+    private static final List<Float> WIDTHS = List.of(1f, 2f, 3f, 4f, 6f, 8f);
 
     TrailsScreen(TrailSession session) {
         super(Component.translatable("redthread.menu.title"));
@@ -54,6 +59,32 @@ final class TrailsScreen extends Screen {
         nameBox.setResponder(this::rename);
         colorButton = editRow.addChild(Button.builder(Component.translatable("redthread.menu.color"), b -> cycleColor()).width(76).build());
         visibleButton = editRow.addChild(Button.builder(Component.empty(), b -> toggleVisible()).width(76).build());
+
+        // Display settings for every trail; the same values as config/redthread.json.
+        LinearLayout displayRow = footer.addChild(LinearLayout.horizontal().spacing(4));
+        Config config = RedThread.config();
+        CycleButton<Boolean> throughWalls = CycleButton.onOffBuilder(config.renderThroughWalls)
+                .withTooltip(v -> Tooltip.create(Component.translatable("redthread.config.renderThroughWalls.tooltip")))
+                .create(Component.translatable("redthread.menu.through_walls"), (b, on) -> {
+                    config.renderThroughWalls = on;
+                    config.save();
+                });
+        throughWalls.setWidth(153);
+        displayRow.addChild(throughWalls);
+        List<Float> widths = new ArrayList<>(WIDTHS);
+        if (!widths.contains(config.lineWidth)) {
+            widths.add(config.lineWidth);
+            widths.sort(null);
+        }
+        CycleButton<Float> width = CycleButton.<Float>builder(w -> Component.literal(w == Math.round(w) ? String.valueOf(Math.round(w)) : String.valueOf(w)), config.lineWidth)
+                .withValues(widths)
+                .withTooltip(v -> Tooltip.create(Component.translatable("redthread.config.lineWidth.tooltip")))
+                .create(Component.translatable("redthread.menu.width"), (b, w) -> {
+                    config.lineWidth = w;
+                    config.save();
+                });
+        width.setWidth(153);
+        displayRow.addChild(width);
 
         LinearLayout actionRow = footer.addChild(LinearLayout.horizontal().spacing(4));
         actionRow.addChild(Button.builder(Component.translatable("redthread.menu.new"), b -> newTrail()).width(76).build());

@@ -44,5 +44,10 @@
   "redthread.config.showLabels": "Show trail markers",
   "redthread.config.showLabels.tooltip": "Mark where each trail starts with a badge and its distance, like a waypoint. Look toward one to see its name.",
   "redthread.modmenu.source": "Source code",
-  "redthread.modmenu.issues": "Report an issue"
+  "redthread.modmenu.issues": "Report an issue",
+  "redthread.menu.through_walls": "Through walls",
+  "redthread.menu.width": "Line width",
+  "redthread.through_walls.on": "Red Thread: trails drawn through walls",
+  "redthread.through_walls.off": "Red Thread: trails hidden behind blocks",
+  "redthread.width": "Red Thread: line width %s"
 }
