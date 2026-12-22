@@ -59,6 +59,27 @@ Each trail's name and distance float over its first point, and the label stays r
 | `showLabels` | `true` | Show trail names over their start points |
 | `lineWidth` | `3` | Line width |
 
+## Comparison with similar mods
+
+Other mods solve the same problem in different ways, and each is worth a look. This table was checked against each project's Modrinth page and source code on 2026-12-21.
+
+| Mod | Loader | Minecraft versions | Needs server install? | Trail length limit | How it starts | Direction cue |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Red Thread** (this mod) | Fabric | 26.4.1 | No | None | Key (`]`) or the trail menu | Arrows pointing back to the start, plus a labeled start marker |
+| [Breadcrumbs](https://modrinth.com/mod/breadcrumbs) by PurelyAndy | Fabric | 1.20.1 to 1.21.5 | No | None | Key | Arrows along the trail |
+| [Ariadne's Thread](https://modrinth.com/mod/ariadnes-thread) by aaronhowser1 | Forge, NeoForge | 1.19.2 to 1.21.1 | Yes | None by default; optional cap | Right-click a craftable thread item | Color gradient from start to end |
+| [Footsteps Trail](https://modrinth.com/mod/footsteps-trail) | Fabric, Forge, NeoForge | 1.12.2 to 26.4 | No | Up to 500 footprints back or 300 seconds (default 50 or 60 s) | Key (`Z`) | Footprints face the way you walked |
+| [PathTracker](https://modrinth.com/mod/pathtracker) by itamarcps | Fabric | 1.20 to 1.21.4 | No | None | Key (`K`) | Colored lines, no arrows |
+
+Notes:
+
+- **Breadcrumbs** is the mod Red Thread was ported from. It keeps the trail in memory only, so it is gone when you leave the world. With smoothing on (the default), [it re-smooths the whole trail](https://github.com/PurelyAndy/Breadcrumbs/blob/b058a677158906aedda13311803a7ea28f494310/src/main/java/tech/encrusted/breadcrumbs/State.java#L127) on [every frame](https://github.com/PurelyAndy/Breadcrumbs/blob/b058a677158906aedda13311803a7ea28f494310/src/main/java/tech/encrusted/breadcrumbs/Breadcrumbs.java#L57) while recording. Red Thread dropped smoothing so the cost stays flat on long trails.
+- **Ariadne's Thread** saves your position [every 20 ticks by default](https://github.com/aaronhowser1/Ariadnes-Thread/blob/3f86d6a40405ef29063132563ec704124756b89b/src/main/kotlin/dev/aaronhowser/mods/ariadnesthread/config/ServerConfig.kt#L35) if you moved far enough, and [stores the points on the item](https://github.com/aaronhowser1/Ariadnes-Thread/blob/3f86d6a40405ef29063132563ec704124756b89b/src/main/kotlin/dev/aaronhowser/mods/ariadnesthread/item/ThreadItem.kt#L52). Its [maximum point count](https://github.com/aaronhowser1/Ariadnes-Thread/blob/3f86d6a40405ef29063132563ec704124756b89b/src/main/kotlin/dev/aaronhowser/mods/ariadnesthread/config/ServerConfig.kt#L43) is 0 (unlimited) unless you set one. It was itself inspired by AtomicStryker's Magic Yarn.
+- **Footsteps Trail** draws footprints that fade by design. It's a good fit if you want recent tracks rather than a permanent record. It is closed source, so its row comes from its Modrinth page.
+- **PathTracker** [saves paths to disk](https://github.com/itamarcps/pathtracker/blob/c405ecc08fcc873b5b8e2d187cdbf0e39cb24e31/src/main/java/com/pathtracker/PathStorageSessions.java) per dimension and supports multiple named sessions.
+
+Pick Red Thread if you play Fabric 26.4.1, want a trail with no length limit that is saved across sessions, and can't install anything on the server.
+
 ## Build
 
 Requires JDK 25.
@@ -67,3 +88,9 @@ Requires JDK 25.
 ./gradlew build              # jar in build/libs, runs the unit tests
 ./gradlew runClientGameTest  # in-game test: singleplayer, reopen, the menu, a 1M-point trail, a dedicated server
 ```
+
+## Credits and disclosure
+
+- **Derivative work.** Red Thread is a port of [PurelyAndy's Breadcrumbs](https://github.com/PurelyAndy/Breadcrumbs), which is MIT licensed. The original copyright is kept in [LICENSE](LICENSE).
+- **AI assistance.** Most of the code and docs were written with an AI coding assistant (Claude). The author directed and reviewed the work, and an automated in-game test checks it in a real Minecraft client and server.
+- **Icon.** The icon is PurelyAndy's original Breadcrumbs icon.
