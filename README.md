@@ -56,7 +56,9 @@ Each trail's name and distance float over its first point, and the label stays r
 
 ## Config
 
-`config/redthread.json` is created on first launch:
+`config/redthread.json` is created on first launch. You can edit it with the game closed.
+
+**Optional settings screen.** If you also install [Mod Menu](https://modrinth.com/mod/modmenu) and [Cloth Config](https://modrinth.com/mod/cloth-config), open Mods, then Red Thread, then the settings button. Changes are saved to the same file and apply right away. Neither mod is required. Without them, Red Thread runs on Fabric API alone.
 
 | Key | Default | Meaning |
 | --- | --- | --- |
@@ -96,6 +98,7 @@ Requires JDK 25.
 ```sh
 ./gradlew build              # jar in build/libs, runs the unit tests
 ./gradlew runClientGameTest  # in-game test: singleplayer, reopen, the menu, a 1M-point trail, a dedicated server
+./gradlew runClientGameTest -PwithOptionalMods  # the same, with Mod Menu and Cloth Config, plus the settings screen
 ./gradlew runClientGameTest -Pscreenshots  # retakes the README screenshots into build/run/clientGameTest/screenshots
 ```
 

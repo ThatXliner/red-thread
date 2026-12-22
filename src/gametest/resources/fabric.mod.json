@@ -6,7 +6,8 @@
   "entrypoints": {
     "fabric-client-gametest": [
       "io.github.thatxliner.redthread.gametest.RedThreadGameTest",
-      "io.github.thatxliner.redthread.gametest.ScreenshotTour"
+      "io.github.thatxliner.redthread.gametest.ScreenshotTour",
+      "io.github.thatxliner.redthread.gametest.OptionalModsTest"
     ]
   },
   "depends": { "redthread": "*" }

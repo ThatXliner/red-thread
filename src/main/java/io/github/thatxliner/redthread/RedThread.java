@@ -43,11 +43,16 @@ public final class RedThread implements ClientModInitializer {
     private static final KeyMapping OPEN_MENU = KeyMappingHelper.registerKeyMapping(new KeyMapping(
             "key.redthread.menu", InputConstants.Type.KEYBOARD, InputConstants.KEY_B, CATEGORY));
 
-    private Config config;
+    private static Config config;
     private Path root;
     private TrailSession session;
     private boolean visible = true;
     private int ticksInWorld;
+
+    /** The live settings, for the optional settings screen. */
+    public static Config config() {
+        return config;
+    }
 
     @Override
     public void onInitializeClient() {

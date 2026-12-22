@@ -15,10 +15,23 @@ fabricApi {
 	}
 }
 
+repositories {
+	maven { url = 'https://maven.shedaniel.me/'; content { includeGroup 'me.shedaniel.cloth' } }
+	maven { url = 'https://maven.terraformersmc.com/releases/'; content { includeGroup 'com.terraformersmc' } }
+}
+
 dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	// Optional: a settings screen when Cloth Config is installed, reachable from Mod Menu. Not bundled.
+	compileOnly("me.shedaniel.cloth:cloth-config-fabric:${project.cloth_config_version}") { exclude group: 'net.fabricmc.fabric-api' }
+	compileOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
+	gametestCompileOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
+	if (providers.gradleProperty('withOptionalMods').isPresent()) {
+		gametestRuntimeOnly("me.shedaniel.cloth:cloth-config-fabric:${project.cloth_config_version}") { exclude group: 'net.fabricmc.fabric-api' }
+		gametestRuntimeOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
+	}
 	testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
