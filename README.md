@@ -18,7 +18,7 @@ A port of [PurelyAndy's Breadcrumbs](https://github.com/PurelyAndy/Breadcrumbs) 
 Download the jar from [Releases](https://github.com/ThatXliner/red-thread/releases).
 
 1. Install Fabric Loader 0.20.1 or later for Minecraft 26.4.1.
-2. Put `redthread-2.2.0+26.4.1.jar` and Fabric API (0.170.0+26.4.1 or later) in your `mods` folder.
+2. Put `redthread-2.3.0+26.4.1.jar` and Fabric API (0.170.0+26.4.1 or later) in your `mods` folder.
 
 ## Use
 
