@@ -40,6 +40,8 @@ public final class Breadcrumbs implements ClientModInitializer {
             "key.breadcrumbs.toggle", InputConstants.Type.KEYBOARD, InputConstants.KEY_RBRACKET, CATEGORY));
     private static final KeyMapping TOGGLE_VISIBLE = KeyMappingHelper.registerKeyMapping(new KeyMapping(
             "key.breadcrumbs.visible", InputConstants.Type.KEYBOARD, InputConstants.KEY_LBRACKET, CATEGORY));
+    private static final KeyMapping OPEN_MENU = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+            "key.breadcrumbs.menu", InputConstants.Type.KEYBOARD, InputConstants.KEY_B, CATEGORY));
 
     private Config config;
     private Path root;
@@ -58,9 +60,15 @@ public final class Breadcrumbs implements ClientModInitializer {
         ClientPlayConnectionEvents.DISCONNECT.register((handler, mc) -> closeSession());
         ClientLifecycleEvents.CLIENT_STOPPING.register(mc -> closeSession());
         LevelRenderEvents.BEFORE_GIZMOS.register(context -> {
-            if (visible && session != null && !session.trail.isEmpty()) {
+            if (visible && session != null) {
                 Vec3 camera = Minecraft.getInstance().gameRenderer.mainCamera().position();
-                TrailRenderer.render(session.trail, camera, config);
+                for (TrailSession.Entry entry : session.trails()) {
+                    if (entry.visible && !entry.trail.isEmpty()) {
+                        boolean recordingThis = session.recording() && session.active() == entry;
+                        TrailRenderer.render(entry.trail, (recordingThis ? "● " : "") + entry.name,
+                                Config.argb(entry.color, 0xFF00E5FF), camera, config);
+                    }
+                }
             }
         });
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, context) -> dispatcher.register(command()));
@@ -84,12 +92,16 @@ public final class Breadcrumbs implements ClientModInitializer {
             visible = !visible;
             mc.player.sendOverlayMessage(Component.translatable(visible ? "breadcrumbs.shown" : "breadcrumbs.hidden"));
         }
+        while (OPEN_MENU.consumeClick()) {
+            mc.gui.setScreen(new TrailsScreen(session));
+        }
 
         ticksInWorld++;
         if (session.recording() && ticksInWorld > JOIN_SETTLE_TICKS && mc.player.isAlive() && !mc.player.isSpectator()) {
             Vec3 p = mc.player.position();
-            if (Recorder.offer(session.trail, p.x, p.y + Y_OFFSET, p.z, config.pointSpacing, MAX_STEP)) {
-                session.markDirty();
+            TrailSession.Entry target = session.recordingTarget();
+            if (Recorder.offer(target.trail, p.x, p.y + Y_OFFSET, p.z, config.pointSpacing, MAX_STEP)) {
+                target.markDirty();
             }
         }
         if (ticksInWorld % SAVE_INTERVAL_TICKS == 0) {
@@ -120,7 +132,9 @@ public final class Breadcrumbs implements ClientModInitializer {
                 .then(literal("show").executes(ctx -> { visible = true; return 1; }))
                 .then(literal("hide").executes(ctx -> { visible = false; return 1; }))
                 .then(literal("clear").executes(ctx -> withSession(ctx.getSource(), () -> {
-                    session.clear();
+                    if (session.active() != null) {
+                        session.clear(session.active());
+                    }
                     ctx.getSource().sendFeedback(Component.translatable("breadcrumbs.cleared"));
                 })));
     }
@@ -136,21 +150,15 @@ public final class Breadcrumbs implements ClientModInitializer {
 
     private int status(FabricClientCommandSource source) {
         return withSession(source, () -> {
-            Trail trail = session.trail;
-            double length = 0;
-            for (Trail.Segment s : trail.segments()) {
-                for (int i = 0; i + 1 < s.size(); i++) {
-                    length += Math.sqrt(Math.pow(s.x(i + 1) - s.x(i), 2) + Math.pow(s.y(i + 1) - s.y(i), 2) + Math.pow(s.z(i + 1) - s.z(i), 2));
-                }
-            }
-            String toStart = "-";
-            if (!trail.isEmpty()) {
-                Trail.Segment first = trail.segments().getFirst();
-                toStart = String.valueOf(Math.round(source.getPosition().distanceTo(new Vec3(first.x(0), first.y(0), first.z(0)))));
-            }
+            TrailSession.Entry entry = session.active();
+            String name = entry == null ? "-" : entry.name;
+            Trail trail = entry == null ? new Trail() : entry.trail;
+            double[] start = trail.first();
+            String toStart = start == null ? "-"
+                    : String.valueOf(Math.round(source.getPosition().distanceTo(new Vec3(start[0], start[1], start[2]))));
             source.sendFeedback(Component.translatable("breadcrumbs.status",
                     Component.translatable(session.recording() ? "breadcrumbs.on" : "breadcrumbs.off"),
-                    trail.totalPoints(), Math.round(length), toStart));
+                    name, trail.totalPoints(), Math.round(trail.length()), toStart));
         });
     }
 

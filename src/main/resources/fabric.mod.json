@@ -3,7 +3,7 @@
   "id": "breadcrumbs",
   "version": "${version}",
   "name": "Breadcrumbs",
-  "description": "Records an unlimited, persistent trail of where you've been, with arrows pointing back to where you started. Client-side only.",
+  "description": "Records unlimited, persistent trails of where you've been, with arrows pointing back to where you started and a menu to name and manage them. Client-side only.",
   "authors": ["PurelyAndy"],
   "contributors": ["ThatXliner"],
   "contact": {

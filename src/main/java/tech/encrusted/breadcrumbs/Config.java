@@ -22,9 +22,9 @@ public final class Config {
     public boolean renderThroughWalls = true;
     /** Draw an arrow pointing back toward where recording started every this many points. */
     public int arrowEvery = 12;
-    public String lineColor = "#00E5FF";
     public String arrowColor = "#FFD000";
-    public String startColor = "#40FF40";
+    /** Show each trail's name above its first point. */
+    public boolean showLabels = true;
     public float lineWidth = 3f;
 
     public static Config load(Path path) {

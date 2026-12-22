@@ -29,6 +29,8 @@ public class BreadcrumbsGameTest implements FabricClientGameTest {
             .filter(k -> k.getName().equals("key.breadcrumbs.toggle")).findFirst().orElseThrow();
     private static final Function<Options, KeyMapping> VISIBLE = options -> Arrays.stream(options.keyMappings)
             .filter(k -> k.getName().equals("key.breadcrumbs.visible")).findFirst().orElseThrow();
+    private static final Function<Options, KeyMapping> MENU = options -> Arrays.stream(options.keyMappings)
+            .filter(k -> k.getName().equals("key.breadcrumbs.menu")).findFirst().orElseThrow();
     private static final Path ROOT = FabricLoader.getInstance().getGameDir().resolve("breadcrumbs");
 
     @Override
@@ -58,7 +60,7 @@ public class BreadcrumbsGameTest implements FabricClientGameTest {
         }
         Trail first = new TrailFile(file).load();
         check(first.totalPoints() > 60, "trail saved on leaving the world: " + first.totalPoints() + " points");
-        check(Files.exists(file.resolveSibling("recording")), "recording state saved");
+        check(Files.exists(file.getParent().resolveSibling("recording")), "recording state saved");
 
         try (TestSingleplayerContext sp = save.open()) {
             sp.getConnection().waitForChunksRender();
@@ -66,7 +68,23 @@ public class BreadcrumbsGameTest implements FabricClientGameTest {
             walkCave(ctx, sp.getServer(), start.add(10, 0, 0), 60);
             lookBackAlongTrail(ctx, sp.getServer(), start);
             shot(ctx, "2-singleplayer-after-reopen");
+
+            ctx.getInput().pressKey(MENU);
+            ctx.waitTicks(5);
+            ctx.clickScreenButton("breadcrumbs.menu.new");
+            ctx.getInput().typeChars("Diamond cave");
+            ctx.waitTicks(5);
+            shot(ctx, "2b-menu");
+            ctx.clickScreenButton("gui.done");
+            ctx.waitTicks(5);
+            walkCave(ctx, sp.getServer(), start.add(0, 0, 14), 100);
+            lookBackAlongTrail(ctx, sp.getServer(), start);
+            shot(ctx, "2c-two-named-trails");
         }
+        String index = Files.readString(file.resolveSibling("trails.json"));
+        check(index.contains("\"Diamond cave\"") && index.contains("\"active\": \"2\""), "menu created and named a second trail: " + index.replace('\n', ' '));
+        int newTrailPoints = new TrailFile(file.resolveSibling("2.bct")).load().totalPoints();
+        check(newTrailPoints > 40, "walk recorded into the new trail: " + newTrailPoints + " points");
         Trail second = new TrailFile(file).load();
         check(second.totalPoints() > first.totalPoints(), "recording resumed after reopening: "
                 + first.totalPoints() + " -> " + second.totalPoints());
@@ -164,7 +182,8 @@ public class BreadcrumbsGameTest implements FabricClientGameTest {
     private static Path onlyTrailFile(String worldPrefix) throws IOException {
         try (Stream<Path> files = Files.walk(ROOT)) {
             return files.filter(p -> p.getFileName().toString().endsWith(".bct"))
-                    .filter(p -> p.getParent().getFileName().toString().startsWith(worldPrefix))
+                    .filter(p -> p.getFileName().toString().equals("1.bct"))
+                    .filter(p -> p.getParent().getParent().getFileName().toString().startsWith(worldPrefix))
                     .findFirst().orElseThrow(() -> new AssertionError("no trail file for " + worldPrefix));
         }
     }

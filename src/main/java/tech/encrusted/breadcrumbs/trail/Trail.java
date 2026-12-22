@@ -14,6 +14,7 @@ public final class Trail {
     private final List<Segment> segments = new ArrayList<>();
     private int totalPoints;
     private int clears;
+    private double length;
 
     public List<Segment> segments() {
         return Collections.unmodifiableList(segments);
@@ -37,19 +38,40 @@ public final class Trail {
         if (segments.isEmpty()) {
             segments.add(new Segment());
         }
-        segments.getLast().add(x, y, z);
+        Segment last = segments.getLast();
+        int n = last.size();
+        if (n > 0) {
+            length += Math.sqrt(Math.pow(x - last.x(n - 1), 2) + Math.pow(y - last.y(n - 1), 2) + Math.pow(z - last.z(n - 1), 2));
+        }
+        last.add(x, y, z);
         totalPoints++;
+    }
+
+    /** Walked distance in blocks, not counting the gaps between segments. */
+    public double length() {
+        return length;
     }
 
     public void clear() {
         segments.clear();
         totalPoints = 0;
+        length = 0;
         clears++;
     }
 
     /** Bumped by every {@link #clear()}, so a saver can tell its appended data went stale. */
     public int clears() {
         return clears;
+    }
+
+    /** The oldest recorded point, or {@code null} for an empty trail. */
+    public double[] first() {
+        for (Segment s : segments) {
+            if (s.size() > 0) {
+                return new double[]{s.x(0), s.y(0), s.z(0)};
+            }
+        }
+        return null;
     }
 
     /** The newest recorded point, or {@code null} for an empty trail. */

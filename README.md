@@ -7,25 +7,39 @@ A client-side trail recorder for cave trips, ported from [PurelyAndy/Breadcrumbs
 Download the jar from [Releases](https://github.com/ThatXliner/breadcrumbs/releases).
 
 1. Install Fabric Loader 0.20.1 or later for Minecraft 26.4.1.
-2. Put `breadcrumbs-2.0.0+26.4.1.jar` and Fabric API (0.170.0+26.4.1 or later) in your `mods` folder.
+2. Put `breadcrumbs-2.1.0+26.4.1.jar` and Fabric API (0.170.0+26.4.1 or later) in your `mods` folder.
 
 ## Use
 
 | Key or command | Effect |
 | --- | --- |
+| `B` | Open the trail menu |
 | `]` | Start or stop recording |
-| `[` | Show or hide the trail |
-| `/breadcrumbs` | Recording state, point count, trail length, and distance to the start |
+| `[` | Show or hide all trails |
+| `/breadcrumbs` | Recording state and the selected trail's point count, length, and distance to its start |
 | `/breadcrumbs start`, `stop`, `show`, `hide` | Same as the keys |
-| `/breadcrumbs clear` | Delete the trail for the current dimension |
+| `/breadcrumbs clear` | Delete the points of the selected trail |
 
-You can rebind both keys under Options, Controls, Breadcrumbs.
+You can rebind the keys under Options, Controls, Breadcrumbs.
+
+### Trail menu
+
+The menu lists every trail in the current world and dimension, the way a minimap mod lists waypoints. Each row shows the trail's color, name, point count, length, and how far you are from its start.
+
+- **New trail** starts a trail and records into it. Type its name right away.
+- **Record** and **Stop** pick the trail that new points go into. Only one trail records at a time.
+- **Color** cycles through 8 colors.
+- **Hide** and **Show** toggle one trail. `[` still hides all of them.
+- **Delete** asks first, then removes the trail and its points.
+
+Each trail's name and distance float over its first point, and the label stays readable from far away.
 
 ## Behavior
 
-- **No length limit, no expiry.** Every point stays until you run `/breadcrumbs clear`.
-- **Arrows point back toward the start.** A green marker shows the first point.
-- **Persistent.** Trails are saved per server (or per singleplayer world) and per dimension in `.minecraft/breadcrumbs/`. If you disconnect or crash while recording, recording resumes when you rejoin. The save file is append-only, so a long trail is never rewritten in full.
+- **No length limit, no expiry.** Every point stays until you delete the trail.
+- **Arrows point back toward the start.** A marker in the trail's color shows its first point.
+- **Persistent.** Trails are saved per server (or per singleplayer world) and per dimension in `.minecraft/breadcrumbs/<world>/<dimension>/`. Each trail's points are in `<id>.bct`, and names, colors, and visibility are in `trails.json`. If you disconnect or crash while recording, recording resumes into the same trail when you rejoin. The point files are append-only, so a long trail is never rewritten in full.
+- **Upgrading from 2.0.0.** The single trail of each dimension becomes "Trail 1" the first time you enter that dimension.
 - **Breaks on teleports.** If you move more than 8 blocks in one tick (a teleport, respawn, or portal), the trail starts a new segment instead of drawing a line across the gap.
 - **Draws only what is near you.** Only the trail within `renderDistance` blocks is drawn. Points are indexed in blocks of 64, so the per-frame cost depends on how much trail is nearby, not on its total length.
 
@@ -39,7 +53,8 @@ You can rebind both keys under Options, Controls, Breadcrumbs.
 | `renderDistance` | `48` | Only trail within this many blocks is drawn |
 | `renderThroughWalls` | `true` | Draw the trail through blocks |
 | `arrowEvery` | `12` | One arrow every N points |
-| `lineColor`, `arrowColor`, `startColor` | cyan, yellow, green | `#RRGGBB` or `#AARRGGBB` |
+| `arrowColor` | yellow | `#RRGGBB` or `#AARRGGBB` |
+| `showLabels` | `true` | Show trail names over their start points |
 | `lineWidth` | `3` | Line width |
 
 ## Build
@@ -48,5 +63,5 @@ Requires JDK 25.
 
 ```sh
 ./gradlew build              # jar in build/libs, runs the unit tests
-./gradlew runClientGameTest  # in-game test: singleplayer, reopen, a 1M-point trail, a dedicated server
+./gradlew runClientGameTest  # in-game test: singleplayer, reopen, the menu, a 1M-point trail, a dedicated server
 ```
