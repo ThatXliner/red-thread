@@ -3,13 +3,13 @@ plugins {
 }
 
 base {
-	archivesName = 'breadcrumbs'
+	archivesName = 'redthread'
 }
 
 fabricApi {
 	configureTests {
 		createSourceSet = true
-		modId = "breadcrumbs-gametest"
+		modId = "redthread-gametest"
 		enableGameTests = false
 		eula = true
 	}
@@ -45,7 +45,7 @@ java {
 }
 
 jar {
-	from("LICENSE") { rename { "${it}_breadcrumbs" } }
+	from("LICENSE") { rename { "${it}_redthread" } }
 }
 
 tasks.named('runClientGameTest') {

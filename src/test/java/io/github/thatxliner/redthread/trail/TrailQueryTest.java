@@ -1,4 +1,4 @@
-package tech.encrusted.breadcrumbs.trail;
+package io.github.thatxliner.redthread.trail;
 
 import org.junit.jupiter.api.Test;
 

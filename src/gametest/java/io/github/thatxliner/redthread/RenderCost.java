@@ -1,9 +1,9 @@
-package tech.encrusted.breadcrumbs;
+package io.github.thatxliner.redthread;
 
 import net.minecraft.gizmos.Gizmos;
 import net.minecraft.gizmos.SimpleGizmoCollector;
 import net.minecraft.world.phys.Vec3;
-import tech.encrusted.breadcrumbs.trail.Trail;
+import io.github.thatxliner.redthread.trail.Trail;
 
 /** Times the mod's per-frame CPU work for a trail, on whatever thread calls it. */
 public final class RenderCost {

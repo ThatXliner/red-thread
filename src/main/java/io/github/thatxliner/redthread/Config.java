@@ -1,4 +1,4 @@
-package tech.encrusted.breadcrumbs;
+package io.github.thatxliner.redthread;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -10,9 +10,9 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-/** {@code config/breadcrumbs.json}. Missing or broken files fall back to the defaults below. */
+/** {@code config/redthread.json}. Missing or broken files fall back to the defaults below. */
 public final class Config {
-    private static final Logger LOG = LoggerFactory.getLogger("breadcrumbs");
+    private static final Logger LOG = LoggerFactory.getLogger("redthread");
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
     /** Blocks walked between recorded points. */

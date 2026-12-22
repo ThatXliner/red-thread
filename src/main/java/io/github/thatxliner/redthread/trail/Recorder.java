@@ -1,4 +1,4 @@
-package tech.encrusted.breadcrumbs.trail;
+package io.github.thatxliner.redthread.trail;
 
 /** Decides which player positions become trail points. */
 public final class Recorder {

@@ -1,4 +1,4 @@
-package tech.encrusted.breadcrumbs;
+package io.github.thatxliner.redthread;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
@@ -33,7 +33,7 @@ final class TrailsScreen extends Screen {
     private Button deleteButton;
 
     TrailsScreen(TrailSession session) {
-        super(Component.translatable("breadcrumbs.menu.title"));
+        super(Component.translatable("redthread.menu.title"));
         this.session = session;
     }
 
@@ -48,17 +48,17 @@ final class TrailsScreen extends Screen {
 
         LinearLayout footer = layout.addToFooter(LinearLayout.vertical().spacing(4));
         LinearLayout editRow = footer.addChild(LinearLayout.horizontal().spacing(4));
-        nameBox = editRow.addChild(new EditBox(font, 150, 20, Component.translatable("breadcrumbs.menu.name")));
+        nameBox = editRow.addChild(new EditBox(font, 150, 20, Component.translatable("redthread.menu.name")));
         nameBox.setMaxLength(48);
-        nameBox.setHint(Component.translatable("breadcrumbs.menu.name"));
+        nameBox.setHint(Component.translatable("redthread.menu.name"));
         nameBox.setResponder(this::rename);
-        colorButton = editRow.addChild(Button.builder(Component.translatable("breadcrumbs.menu.color"), b -> cycleColor()).width(76).build());
+        colorButton = editRow.addChild(Button.builder(Component.translatable("redthread.menu.color"), b -> cycleColor()).width(76).build());
         visibleButton = editRow.addChild(Button.builder(Component.empty(), b -> toggleVisible()).width(76).build());
 
         LinearLayout actionRow = footer.addChild(LinearLayout.horizontal().spacing(4));
-        actionRow.addChild(Button.builder(Component.translatable("breadcrumbs.menu.new"), b -> newTrail()).width(76).build());
+        actionRow.addChild(Button.builder(Component.translatable("redthread.menu.new"), b -> newTrail()).width(76).build());
         recordButton = actionRow.addChild(Button.builder(Component.empty(), b -> toggleRecording()).width(76).build());
-        deleteButton = actionRow.addChild(Button.builder(Component.translatable("breadcrumbs.menu.delete"), b -> confirmDelete()).width(72).build());
+        deleteButton = actionRow.addChild(Button.builder(Component.translatable("redthread.menu.delete"), b -> confirmDelete()).width(72).build());
         actionRow.addChild(Button.builder(CommonComponents.GUI_DONE, b -> onClose()).width(72).build());
 
         layout.visitWidgets(this::addRenderableWidget);
@@ -94,8 +94,8 @@ final class TrailsScreen extends Screen {
         deleteButton.active = any;
         recordButton.active = any;
         boolean recordingThis = any && session.recording() && session.active() == e;
-        recordButton.setMessage(Component.translatable(recordingThis ? "breadcrumbs.menu.stop" : "breadcrumbs.menu.record"));
-        visibleButton.setMessage(Component.translatable(any && !e.visible ? "breadcrumbs.menu.show" : "breadcrumbs.menu.hide"));
+        recordButton.setMessage(Component.translatable(recordingThis ? "redthread.menu.stop" : "redthread.menu.record"));
+        visibleButton.setMessage(Component.translatable(any && !e.visible ? "redthread.menu.show" : "redthread.menu.hide"));
         if (any && !nameBox.getValue().equals(e.name)) {
             nameBox.setValue(e.name);
         } else if (!any) {
@@ -154,8 +154,8 @@ final class TrailsScreen extends Screen {
                 session.delete(e);
             }
             minecraft.gui.setScreen(this);
-        }, Component.translatable("breadcrumbs.menu.delete_title", e.name),
-                Component.translatable("breadcrumbs.menu.delete_message", e.trail.totalPoints())));
+        }, Component.translatable("redthread.menu.delete_title", e.name),
+                Component.translatable("redthread.menu.delete_message", e.trail.totalPoints())));
     }
 
     private final class TrailList extends ObjectSelectionList<TrailList.Row> {
@@ -204,10 +204,10 @@ final class TrailsScreen extends Screen {
                 Component tag = null;
                 if (session.active() == entry) {
                     tag = session.recording()
-                            ? Component.translatable("breadcrumbs.menu.tag_recording").withColor(RED)
-                            : Component.translatable("breadcrumbs.menu.tag_selected").withColor(GRAY);
+                            ? Component.translatable("redthread.menu.tag_recording").withColor(RED)
+                            : Component.translatable("redthread.menu.tag_selected").withColor(GRAY);
                 } else if (!entry.visible) {
-                    tag = Component.translatable("breadcrumbs.menu.tag_hidden").withColor(GRAY);
+                    tag = Component.translatable("redthread.menu.tag_hidden").withColor(GRAY);
                 }
                 if (tag != null) {
                     graphics.text(font, tag, getContentRight() - 2 - font.width(tag), y, -1);
@@ -218,7 +218,7 @@ final class TrailsScreen extends Screen {
                 if (start != null && minecraft.player != null) {
                     away = String.valueOf(Math.round(minecraft.player.position().distanceTo(new Vec3(start[0], start[1], start[2]))));
                 }
-                graphics.text(font, Component.translatable("breadcrumbs.menu.details",
+                graphics.text(font, Component.translatable("redthread.menu.details",
                         entry.trail.totalPoints(), Math.round(entry.trail.length()), away), textX, y + 10, GRAY);
             }
 

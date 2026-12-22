@@ -1,10 +1,10 @@
-package tech.encrusted.breadcrumbs;
+package io.github.thatxliner.redthread;
 
 import net.minecraft.gizmos.GizmoProperties;
 import net.minecraft.gizmos.Gizmos;
 import net.minecraft.gizmos.TextGizmo;
 import net.minecraft.world.phys.Vec3;
-import tech.encrusted.breadcrumbs.trail.Trail;
+import io.github.thatxliner.redthread.trail.Trail;
 
 /** Emits the nearby part of a trail as vanilla gizmos. */
 final class TrailRenderer {

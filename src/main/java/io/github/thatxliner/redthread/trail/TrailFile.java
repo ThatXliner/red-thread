@@ -1,4 +1,4 @@
-package tech.encrusted.breadcrumbs.trail;
+package io.github.thatxliner.redthread.trail;
 
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
@@ -46,7 +46,7 @@ public final class TrailFile {
         try (InputStream raw = Files.newInputStream(path);
              DataInputStream in = new DataInputStream(new BufferedInputStream(raw, 1 << 16))) {
             if (in.readInt() != MAGIC) {
-                throw new IOException("Not a breadcrumbs trail file: " + path);
+                throw new IOException("Not a Red Thread trail file: " + path);
             }
             while (true) {
                 int type = in.read();

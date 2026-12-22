@@ -1,9 +1,9 @@
-package tech.encrusted.breadcrumbs;
+package io.github.thatxliner.redthread;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
-import tech.encrusted.breadcrumbs.trail.Trail;
-import tech.encrusted.breadcrumbs.trail.TrailFile;
+import io.github.thatxliner.redthread.trail.Trail;
+import io.github.thatxliner.redthread.trail.TrailFile;
 
 import java.nio.file.Files;
 import java.nio.file.Path;

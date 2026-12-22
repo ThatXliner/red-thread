@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "id": "breadcrumbs-gametest",
+  "id": "redthread-gametest",
   "version": "1.0.0",
   "environment": "client",
   "entrypoints": {
-    "fabric-client-gametest": ["tech.encrusted.breadcrumbs.gametest.BreadcrumbsGameTest"]
+    "fabric-client-gametest": ["io.github.thatxliner.redthread.gametest.RedThreadGameTest"]
   },
-  "depends": { "breadcrumbs": "*" }
+  "depends": { "redthread": "*" }
 }

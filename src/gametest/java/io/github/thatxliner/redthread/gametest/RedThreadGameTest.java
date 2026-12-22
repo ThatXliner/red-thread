@@ -1,4 +1,4 @@
-package tech.encrusted.breadcrumbs.gametest;
+package io.github.thatxliner.redthread.gametest;
 
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
@@ -13,8 +13,8 @@ import net.minecraft.client.Options;
 import net.minecraft.world.phys.Vec3;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import tech.encrusted.breadcrumbs.trail.Trail;
-import tech.encrusted.breadcrumbs.trail.TrailFile;
+import io.github.thatxliner.redthread.trail.Trail;
+import io.github.thatxliner.redthread.trail.TrailFile;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -23,15 +23,15 @@ import java.util.Arrays;
 import java.util.function.Function;
 import java.util.stream.Stream;
 
-public class BreadcrumbsGameTest implements FabricClientGameTest {
-    private static final Logger LOG = LoggerFactory.getLogger("breadcrumbs-gametest");
+public class RedThreadGameTest implements FabricClientGameTest {
+    private static final Logger LOG = LoggerFactory.getLogger("redthread-gametest");
     private static final Function<Options, KeyMapping> TOGGLE = options -> Arrays.stream(options.keyMappings)
-            .filter(k -> k.getName().equals("key.breadcrumbs.toggle")).findFirst().orElseThrow();
+            .filter(k -> k.getName().equals("key.redthread.toggle")).findFirst().orElseThrow();
     private static final Function<Options, KeyMapping> VISIBLE = options -> Arrays.stream(options.keyMappings)
-            .filter(k -> k.getName().equals("key.breadcrumbs.visible")).findFirst().orElseThrow();
+            .filter(k -> k.getName().equals("key.redthread.visible")).findFirst().orElseThrow();
     private static final Function<Options, KeyMapping> MENU = options -> Arrays.stream(options.keyMappings)
-            .filter(k -> k.getName().equals("key.breadcrumbs.menu")).findFirst().orElseThrow();
-    private static final Path ROOT = FabricLoader.getInstance().getGameDir().resolve("breadcrumbs");
+            .filter(k -> k.getName().equals("key.redthread.menu")).findFirst().orElseThrow();
+    private static final Path ROOT = FabricLoader.getInstance().getGameDir().resolve("redthread");
 
     @Override
     public void runTest(ClientGameTestContext ctx) {
@@ -71,7 +71,7 @@ public class BreadcrumbsGameTest implements FabricClientGameTest {
 
             ctx.getInput().pressKey(MENU);
             ctx.waitTicks(5);
-            ctx.clickScreenButton("breadcrumbs.menu.new");
+            ctx.clickScreenButton("redthread.menu.new");
             ctx.getInput().typeChars("Diamond cave");
             ctx.waitTicks(5);
             shot(ctx, "2b-menu");
@@ -98,8 +98,8 @@ public class BreadcrumbsGameTest implements FabricClientGameTest {
         Files.delete(file);
         new TrailFile(file).save(huge);
         for (Vec3 where : new Vec3[]{start, start.add(2000, 0, 2000)}) {
-            long[] cost = ctx.computeOnClient(mc -> tech.encrusted.breadcrumbs.RenderCost.measure(huge, where, 200));
-            LOG.info("BREADCRUMBS 1,000,000-point trail, camera {} blocks from its centre: median {} us/frame, {} gizmos/frame",
+            long[] cost = ctx.computeOnClient(mc -> io.github.thatxliner.redthread.RenderCost.measure(huge, where, 200));
+            LOG.info("REDTHREAD 1,000,000-point trail, camera {} blocks from its centre: median {} us/frame, {} gizmos/frame",
                     Math.round(where.distanceTo(start)), cost[0], cost[1]);
         }
         try (TestSingleplayerContext sp = save.open()) {
@@ -113,11 +113,11 @@ public class BreadcrumbsGameTest implements FabricClientGameTest {
             ctx.waitTicks(100);
             int fps = ctx.computeOnClient(mc -> mc.getFps());
             shot(ctx, "3-million-points");
-            LOG.info("BREADCRUMBS fps with 1,000,000-point trail shown: {}", fps);
+            LOG.info("REDTHREAD fps with 1,000,000-point trail shown: {}", fps);
             ctx.getInput().pressKey(VISIBLE);
             ctx.waitTicks(100);
             int hiddenFps = ctx.computeOnClient(mc -> mc.getFps());
-            LOG.info("BREADCRUMBS fps with trail hidden: {}", hiddenFps);
+            LOG.info("REDTHREAD fps with trail hidden: {}", hiddenFps);
             ctx.getInput().pressKey(VISIBLE);
             ctx.runOnClient(mc -> mc.options.framerateLimit().set(120));
         }
@@ -192,6 +192,6 @@ public class BreadcrumbsGameTest implements FabricClientGameTest {
         if (!ok) {
             throw new AssertionError("FAILED: " + what);
         }
-        LOG.info("BREADCRUMBS ok: {}", what);
+        LOG.info("REDTHREAD ok: {}", what);
     }
 }

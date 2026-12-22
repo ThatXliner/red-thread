@@ -1,12 +1,12 @@
-package tech.encrusted.breadcrumbs;
+package io.github.thatxliner.redthread;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonParseException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import tech.encrusted.breadcrumbs.trail.Trail;
-import tech.encrusted.breadcrumbs.trail.TrailFile;
+import io.github.thatxliner.redthread.trail.Trail;
+import io.github.thatxliner.redthread.trail.TrailFile;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -19,13 +19,13 @@ import java.util.stream.Stream;
 /**
  * The named trails for one world (server or singleplayer save) and dimension.
  *
- * <p>On disk: {@code breadcrumbs/<world>/<dimension>/<id>.bct} holds each trail's points,
+ * <p>On disk: {@code redthread/<world>/<dimension>/<id>.bct} holds each trail's points,
  * {@code trails.json} next to them holds names, colors, visibility and which trail is recorded
- * into, and {@code breadcrumbs/<world>/recording} marks that recording is on in that world.
+ * into, and {@code redthread/<world>/recording} marks that recording is on in that world.
  * A disconnect, crash or restart picks up exactly where it stopped.
  */
 final class TrailSession {
-    private static final Logger LOG = LoggerFactory.getLogger("breadcrumbs");
+    private static final Logger LOG = LoggerFactory.getLogger("redthread");
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     static final String[] PALETTE = {
             "#00E5FF", "#FF4FD8", "#7CFF4F", "#FF8C1A", "#B48CFF", "#FF4040", "#FFFFFF", "#3D7BFF"};

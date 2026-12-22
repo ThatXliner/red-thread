@@ -1,4 +1,4 @@
-package tech.encrusted.breadcrumbs;
+package io.github.thatxliner.redthread;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
@@ -19,14 +19,14 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.storage.LevelResource;
 import net.minecraft.world.phys.Vec3;
-import tech.encrusted.breadcrumbs.trail.Recorder;
-import tech.encrusted.breadcrumbs.trail.Trail;
+import io.github.thatxliner.redthread.trail.Recorder;
+import io.github.thatxliner.redthread.trail.Trail;
 
 import java.nio.file.Path;
 
 import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.literal;
 
-public final class Breadcrumbs implements ClientModInitializer {
+public final class RedThread implements ClientModInitializer {
     /** A larger jump in one tick is a teleport or respawn, so the trail breaks instead of joining. */
     private static final double MAX_STEP = 8;
     private static final int SAVE_INTERVAL_TICKS = 100;
@@ -35,13 +35,13 @@ public final class Breadcrumbs implements ClientModInitializer {
     private static final double Y_OFFSET = 0.1;
 
     private static final KeyMapping.Category CATEGORY =
-            KeyMapping.Category.register(Identifier.fromNamespaceAndPath("breadcrumbs", "breadcrumbs"));
+            KeyMapping.Category.register(Identifier.fromNamespaceAndPath("redthread", "redthread"));
     private static final KeyMapping TOGGLE_RECORDING = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-            "key.breadcrumbs.toggle", InputConstants.Type.KEYBOARD, InputConstants.KEY_RBRACKET, CATEGORY));
+            "key.redthread.toggle", InputConstants.Type.KEYBOARD, InputConstants.KEY_RBRACKET, CATEGORY));
     private static final KeyMapping TOGGLE_VISIBLE = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-            "key.breadcrumbs.visible", InputConstants.Type.KEYBOARD, InputConstants.KEY_LBRACKET, CATEGORY));
+            "key.redthread.visible", InputConstants.Type.KEYBOARD, InputConstants.KEY_LBRACKET, CATEGORY));
     private static final KeyMapping OPEN_MENU = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-            "key.breadcrumbs.menu", InputConstants.Type.KEYBOARD, InputConstants.KEY_B, CATEGORY));
+            "key.redthread.menu", InputConstants.Type.KEYBOARD, InputConstants.KEY_B, CATEGORY));
 
     private Config config;
     private Path root;
@@ -52,8 +52,9 @@ public final class Breadcrumbs implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         FabricLoader loader = FabricLoader.getInstance();
-        config = Config.load(loader.getConfigDir().resolve("breadcrumbs.json"));
-        root = loader.getGameDir().resolve("breadcrumbs");
+        LegacyFiles.migrate(loader.getGameDir(), loader.getConfigDir());
+        config = Config.load(loader.getConfigDir().resolve("redthread.json"));
+        root = loader.getGameDir().resolve("redthread");
 
         ClientTickEvents.END_CLIENT_TICK.register(this::tick);
         ClientPlayConnectionEvents.JOIN.register((handler, sender, mc) -> ticksInWorld = 0);
@@ -90,7 +91,7 @@ public final class Breadcrumbs implements ClientModInitializer {
         }
         while (TOGGLE_VISIBLE.consumeClick()) {
             visible = !visible;
-            mc.player.sendOverlayMessage(Component.translatable(visible ? "breadcrumbs.shown" : "breadcrumbs.hidden"));
+            mc.player.sendOverlayMessage(Component.translatable(visible ? "redthread.shown" : "redthread.hidden"));
         }
         while (OPEN_MENU.consumeClick()) {
             mc.gui.setScreen(new TrailsScreen(session));
@@ -113,7 +114,7 @@ public final class Breadcrumbs implements ClientModInitializer {
         session.setRecording(on);
         session.save();
         if (mc.player != null) {
-            mc.player.sendOverlayMessage(Component.translatable(on ? "breadcrumbs.recording" : "breadcrumbs.stopped"));
+            mc.player.sendOverlayMessage(Component.translatable(on ? "redthread.recording" : "redthread.stopped"));
         }
     }
 
@@ -125,7 +126,7 @@ public final class Breadcrumbs implements ClientModInitializer {
     }
 
     private LiteralArgumentBuilder<FabricClientCommandSource> command() {
-        return literal("breadcrumbs")
+        return literal("redthread")
                 .executes(ctx -> status(ctx.getSource()))
                 .then(literal("start").executes(ctx -> withSession(ctx.getSource(), () -> setRecording(true, ctx.getSource().getClient()))))
                 .then(literal("stop").executes(ctx -> withSession(ctx.getSource(), () -> setRecording(false, ctx.getSource().getClient()))))
@@ -135,13 +136,13 @@ public final class Breadcrumbs implements ClientModInitializer {
                     if (session.active() != null) {
                         session.clear(session.active());
                     }
-                    ctx.getSource().sendFeedback(Component.translatable("breadcrumbs.cleared"));
+                    ctx.getSource().sendFeedback(Component.translatable("redthread.cleared"));
                 })));
     }
 
     private int withSession(FabricClientCommandSource source, Runnable action) {
         if (session == null) {
-            source.sendError(Component.translatable("breadcrumbs.no_world"));
+            source.sendError(Component.translatable("redthread.no_world"));
             return 0;
         }
         action.run();
@@ -156,8 +157,8 @@ public final class Breadcrumbs implements ClientModInitializer {
             double[] start = trail.first();
             String toStart = start == null ? "-"
                     : String.valueOf(Math.round(source.getPosition().distanceTo(new Vec3(start[0], start[1], start[2]))));
-            source.sendFeedback(Component.translatable("breadcrumbs.status",
-                    Component.translatable(session.recording() ? "breadcrumbs.on" : "breadcrumbs.off"),
+            source.sendFeedback(Component.translatable("redthread.status",
+                    Component.translatable(session.recording() ? "redthread.on" : "redthread.off"),
                     name, trail.totalPoints(), Math.round(trail.length()), toStart));
         });
     }
