@@ -35,6 +35,9 @@ public class RedThreadGameTest implements FabricClientGameTest {
 
     @Override
     public void runTest(ClientGameTestContext ctx) {
+        if (ScreenshotTour.ENABLED) {
+            return;
+        }
         try {
             singleplayer(ctx);
             dedicatedServer(ctx);

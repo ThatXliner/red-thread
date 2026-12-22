@@ -48,13 +48,9 @@ jar {
 	from("LICENSE") { rename { "${it}_redthread" } }
 }
 
+// ./gradlew runClientGameTest -Pscreenshots records the README screenshots instead of the checks.
 tasks.named('runClientGameTest') {
-	def backend = providers.gradleProperty('gametestBackend')
-	def dir = layout.buildDirectory.dir('run/clientGameTest').get().asFile
-	doFirst {
-		if (backend.isPresent()) {
-			dir.mkdirs()
-			new File(dir, 'options.txt').text = "preferredGraphicsBackend:\"${backend.get()}\"\n"
-		}
+	if (providers.gradleProperty('screenshots').isPresent()) {
+		jvmArgs '-Dredthread.screenshots=true'
 	}
 }

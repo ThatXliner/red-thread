@@ -4,6 +4,15 @@
 
 A port of [PurelyAndy's Breadcrumbs](https://github.com/PurelyAndy/Breadcrumbs) (MIT), named after Ariadne's thread through the Labyrinth. It's a client-side trail recorder for cave trips for Fabric, and it works on any server because the server needs nothing installed.
 
+![A cyan trail winding through a lit cave, with yellow arrows pointing back toward the entrance and floating trail names](docs/screenshots/cave-trail.png)
+
+| | |
+| --- | --- |
+| ![The trail drawn through solid rock](docs/screenshots/through-walls.png) | ![Start markers and labels at a cave entrance](docs/screenshots/cave-entrance.png) |
+| Drawn through rock, so you can see where the tunnel goes. Night vision was on for this shot. | Each trail's start is marked and labeled, here at the cave mouth. |
+| ![The trail menu listing three named trails](docs/screenshots/trail-menu.png) | ![Trail before disconnecting](docs/screenshots/before-reconnect.png) ![The same trail continued after reconnecting](docs/screenshots/after-reconnect.png) |
+| The trail menu (`B`). | Before and after reconnecting to a server: recording picks up where it stopped. |
+
 ## Install
 
 Download the jar from [Releases](https://github.com/ThatXliner/red-thread/releases).
@@ -87,10 +96,12 @@ Requires JDK 25.
 ```sh
 ./gradlew build              # jar in build/libs, runs the unit tests
 ./gradlew runClientGameTest  # in-game test: singleplayer, reopen, the menu, a 1M-point trail, a dedicated server
+./gradlew runClientGameTest -Pscreenshots  # retakes the README screenshots into build/run/clientGameTest/screenshots
 ```
 
 ## Credits and disclosure
 
 - **Derivative work.** Red Thread is a port of [PurelyAndy's Breadcrumbs](https://github.com/PurelyAndy/Breadcrumbs), which is MIT licensed. The original copyright is kept in [LICENSE](LICENSE).
 - **AI assistance.** Most of the code and docs were written with an AI coding assistant (Claude). The author directed and reviewed the work, and an automated in-game test checks it in a real Minecraft client and server.
-- **Icon.** The icon is PurelyAndy's original Breadcrumbs icon.
+- **Screenshots.** The screenshots are real in-game captures. A script in the in-game test generates a normal world (seed 20261221), walks a real cave, and presses F2. It places the torches and turns on night vision for the through-rock shot.
+- **Icon.** The icon is Minecraft's own string item texture, recolored red by [docs/art/recolor.py](docs/art/recolor.py). The script reads the texture from your game jar, so the original is not stored here.
