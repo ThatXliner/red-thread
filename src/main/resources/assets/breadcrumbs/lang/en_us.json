@@ -1,0 +1,14 @@
+{
+  "key.category.breadcrumbs.breadcrumbs": "Breadcrumbs",
+  "key.breadcrumbs.toggle": "Start/stop recording trail",
+  "key.breadcrumbs.visible": "Show/hide trail",
+  "breadcrumbs.recording": "Breadcrumbs: recording",
+  "breadcrumbs.stopped": "Breadcrumbs: stopped recording",
+  "breadcrumbs.shown": "Breadcrumbs: trail shown",
+  "breadcrumbs.hidden": "Breadcrumbs: trail hidden",
+  "breadcrumbs.cleared": "Breadcrumbs: trail for this dimension cleared",
+  "breadcrumbs.no_world": "Breadcrumbs: not in a world",
+  "breadcrumbs.on": "on",
+  "breadcrumbs.off": "off",
+  "breadcrumbs.status": "Breadcrumbs: recording %s, %s points, %s blocks of trail, %s blocks to the start"
+}

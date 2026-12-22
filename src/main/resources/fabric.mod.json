@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "breadcrumbs",
+  "version": "${version}",
+  "name": "Breadcrumbs",
+  "description": "Records an unlimited, persistent trail of where you've been, with arrows pointing back to where you started. Client-side only.",
+  "authors": ["PurelyAndy"],
+  "contributors": ["ThatXliner"],
+  "contact": {
+    "homepage": "https://github.com/ThatXliner/breadcrumbs",
+    "sources": "https://github.com/ThatXliner/breadcrumbs",
+    "issues": "https://github.com/ThatXliner/breadcrumbs/issues"
+  },
+  "license": "MIT",
+  "icon": "assets/breadcrumbs/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["tech.encrusted.breadcrumbs.Breadcrumbs"]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.4",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
