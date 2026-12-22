@@ -1,2 +1,0 @@
-[20:46:43] [Test worker/WARN]: Ignoring unreadable /var/folders/7l/qx4ns2fn79n6g7l7c1b5p0100000gp/T/junit-3822287777989772974/w/d/trails.json: com.google.gson.JsonSyntaxException: com.google.gson.stream.MalformedJsonException: Expected ':' at line 1 column 8 path $.not
-See https://github.com/google/gson/blob/main/Troubleshooting.md#malformed-json
