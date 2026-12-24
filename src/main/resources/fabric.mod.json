@@ -5,10 +5,10 @@
   "name": "Red Thread",
   "description": "Unlimited breadcrumbs for Minecraft 26.4.1. A port of PurelyAndy's Breadcrumbs. Records persistent trails of where you've been, with arrows pointing back to where you started and a menu to name and manage them. Client-side only.",
   "authors": [
-    "PurelyAndy"
+    "ThatXliner"
   ],
   "contributors": [
-    "ThatXliner"
+    "PurelyAndy"
   ],
   "contact": {
     "homepage": "https://github.com/ThatXliner/red-thread",
